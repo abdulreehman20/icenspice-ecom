@@ -1,0 +1,249 @@
+"use client";
+
+import {
+  ClipboardListIcon,
+  LayoutDashboardIcon,
+  LogInIcon,
+  LogOutIcon,
+  MenuIcon,
+  PhoneIcon,
+  ShoppingBagIcon,
+  UserRoundIcon,
+} from "lucide-react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { BrandLogo } from "@/components/storefront/brand-logo";
+import { useAuth } from "@/components/storefront/providers/auth-provider";
+import { useCart } from "@/components/storefront/providers/cart-provider";
+import { Button, buttonVariants } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { mainNav } from "@/config/navigation";
+import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
+
+function CartIconButton({
+  className,
+  onClick,
+  count,
+}: {
+  className?: string;
+  onClick: () => void;
+  count: number;
+}) {
+  return (
+    <Button
+      variant="secondary"
+      size="icon-lg"
+      className={cn(
+        "relative rounded-full bg-brand-black text-white hover:bg-brand-black/90 hover:text-primary",
+        className,
+      )}
+      aria-label={count > 0 ? `Open cart, ${count} items` : "Open cart"}
+      onClick={onClick}
+    >
+      <ShoppingBagIcon className="size-4" />
+      {count > 0 ? (
+        <span className="absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full bg-primary font-heading text-[10px] font-extrabold text-primary-foreground">
+          {count > 99 ? "99+" : count}
+        </span>
+      ) : null}
+    </Button>
+  );
+}
+
+function UserAccountMenu({
+  triggerClassName,
+  iconOnly = false,
+}: {
+  triggerClassName?: string;
+  iconOnly?: boolean;
+}) {
+  const router = useRouter();
+  const { user, logout } = useAuth();
+
+  if (!user) return null;
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        className={cn(
+          buttonVariants({
+            variant: "secondary",
+            size: iconOnly ? "icon-lg" : "lg",
+          }),
+          "rounded-full bg-brand-black font-heading text-xs font-bold text-white hover:bg-brand-black/90 hover:text-primary",
+          !iconOnly && "px-4",
+          triggerClassName,
+        )}
+        aria-label="Account menu"
+      >
+        <UserRoundIcon className={cn("size-4", !iconOnly && "mr-1.5")} />
+        {iconOnly ? null : "Account"}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="min-w-56">
+        <div className="px-2 py-2">
+          <p className="font-heading text-sm font-bold">{user.name}</p>
+          <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+        </div>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem render={<Link href="/users" />}>
+          <UserRoundIcon />
+          Account
+        </DropdownMenuItem>
+        <DropdownMenuItem render={<Link href="/history" />}>
+          <ClipboardListIcon />
+          Orders
+        </DropdownMenuItem>
+        {user.role === "ADMIN" ? (
+          <DropdownMenuItem render={<Link href="/admin" />}>
+            <LayoutDashboardIcon />
+            Admin Portal
+          </DropdownMenuItem>
+        ) : null}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          variant="destructive"
+          onClick={() => {
+            logout();
+            router.push("/");
+          }}
+        >
+          <LogOutIcon />
+          Logout
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+function isNavActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export function StorefrontNavbar() {
+  const pathname = usePathname();
+  const { itemCount, hydrated, setOpen: setCartOpen } = useCart();
+  const { isAuthenticated, isPending, setOpen: setAuthOpen } = useAuth();
+  const signedIn = !isPending && isAuthenticated;
+
+  return (
+    <header
+      data-storefront-navbar
+      className="sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80"
+    >
+      <div className="mx-auto flex h-[10vh] min-h-14 max-h-20 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <span className="md:hidden">
+          <BrandLogo size="sm" />
+        </span>
+        <span className="hidden md:inline-flex">
+          <BrandLogo />
+        </span>
+
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+          {mainNav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-full px-3 py-2 font-heading text-sm font-bold tracking-wide text-foreground/70 transition-colors hover:bg-muted hover:text-foreground"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <CartIconButton
+            count={hydrated ? itemCount : 0}
+            onClick={() => setCartOpen(true)}
+          />
+
+          <a
+            href={siteConfig.phoneHref}
+            aria-label={`Call ${siteConfig.phone}`}
+            className={cn(
+              buttonVariants({ variant: "secondary", size: "icon-lg" }),
+              "rounded-full bg-brand-black text-white hover:bg-brand-black/90 hover:text-primary",
+            )}
+          >
+            <PhoneIcon className="size-4" />
+          </a>
+
+          {signedIn ? (
+            <>
+              <UserAccountMenu triggerClassName="hidden sm:inline-flex" />
+              <UserAccountMenu iconOnly triggerClassName="sm:hidden" />
+            </>
+          ) : (
+            <>
+              <Button
+                variant="secondary"
+                size="lg"
+                className="hidden rounded-full bg-brand-black px-4 font-heading text-xs font-bold text-white hover:bg-brand-black/90 hover:text-primary sm:inline-flex"
+                onClick={() => setAuthOpen(true)}
+              >
+                <LogInIcon data-icon="inline-start" className="size-4" />
+                Login
+              </Button>
+              <Button
+                variant="secondary"
+                size="icon-lg"
+                className="rounded-full bg-brand-black text-white hover:bg-brand-black/90 hover:text-primary sm:hidden"
+                aria-label="Login or register"
+                onClick={() => setAuthOpen(true)}
+              >
+                <LogInIcon className="size-4" />
+              </Button>
+            </>
+          )}
+
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              className={cn(
+                buttonVariants({ variant: "secondary", size: "icon-lg" }),
+                "rounded-full bg-brand-black text-white hover:bg-brand-black/90 hover:text-primary lg:hidden",
+              )}
+              aria-label="Open navigation"
+            >
+              <MenuIcon className="size-4" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56 min-w-56">
+              <DropdownMenuGroup>
+                <DropdownMenuLabel className="font-heading text-sm font-extrabold text-foreground">
+                  Navigation
+                </DropdownMenuLabel>
+                <p className="px-3 pb-2 text-xs text-muted-foreground">
+                  Jump to a ThinkFood page.
+                </p>
+                {mainNav.map((item) => {
+                  const active = isNavActive(pathname, item.href);
+                  return (
+                    <DropdownMenuItem
+                      key={item.href}
+                      render={<Link href={item.href} />}
+                      className={cn(
+                        "font-heading text-sm font-bold",
+                        active &&
+                          "bg-brand-black text-white focus:bg-brand-black focus:text-white focus:**:text-white",
+                      )}
+                    >
+                      {item.label}
+                    </DropdownMenuItem>
+                  );
+                })}
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </div>
+    </header>
+  );
+}
