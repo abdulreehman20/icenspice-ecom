@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "IceNSpice",
   tagline: "Bold flavors from North Nazimabad",
   description:
-    "IceNSpice serves burgers, pizza, rolls, Chinese, and late-night favorites from Block A, North Nazimabad, Karachi.",
+    "IceNSpice is a casual restaurant in North Nazimabad, Karachi, serving Middle Eastern/Arabic platters, wraps, Chinese dishes, and fast food for dine-in, takeaway, and delivery.",
   phone: "03216638470",
   phoneHref: "tel:03216638470",
   whatsappHref: "https://wa.me/923216638470",
