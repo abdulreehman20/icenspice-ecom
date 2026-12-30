@@ -41,7 +41,7 @@ export function OrderHistoryList({ orders }: { orders: HistoryOrderCard[] }) {
           Order history
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Track deliveries and review past ThinkFood orders.
+          Track deliveries and review past IceNSpice orders.
         </p>
       </div>
 

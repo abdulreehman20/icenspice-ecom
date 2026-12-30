@@ -2,9 +2,9 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 const menuImages = [
-  { src: "/menu/menu.jpeg", alt: "ThinkFood menu page 1" },
-  { src: "/menu/menu-2.jpeg", alt: "ThinkFood menu page 2" },
-  { src: "/menu/menu-3.jpeg", alt: "ThinkFood menu page 3" },
+  { src: "/menu/menu.jpeg", alt: "IceNSpice menu page 1" },
+  { src: "/menu/menu-2.jpeg", alt: "IceNSpice menu page 2" },
+  { src: "/menu/menu-3.jpeg", alt: "IceNSpice menu page 3" },
 ] as const;
 
 type MenuImageGalleryProps = {
@@ -18,12 +18,12 @@ export function MenuImageGallery({ className }: MenuImageGalleryProps) {
         "mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8 sm:gap-8 sm:px-6 sm:py-12",
         className,
       )}
-      aria-label="ThinkFood menu"
+      aria-label="IceNSpice menu"
     >
       {menuImages.map((image) => (
         <div
           key={image.src}
-          className="overflow-hidden rounded-2xl bg-[#f5f0e6] shadow-2xl ring-1 ring-white/10"
+          className="overflow-hidden rounded-2xl bg-background shadow-2xl ring-1 ring-white/10"
         >
           <Image
             src={image.src}

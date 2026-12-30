@@ -7,6 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { siteConfig } from "@/config/site";
 import { contactFaqs, type FaqItem } from "@/lib/content/faqs";
 import { cn } from "@/lib/utils";
 
@@ -42,8 +43,7 @@ export function FaqsSection({
             Frequently Asked Questions
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground">
-            Quick answers about hours, payments, deals, events, and dining at
-            ThinkFood.
+            {`Quick answers about hours, payments, deals, events, and dining at ${siteConfig.name}.`}
           </p>
         </div>
 
@@ -56,7 +56,7 @@ export function FaqsSection({
                   "**:data-[slot=accordion-trigger-icon]:hidden",
                 )}
               >
-                <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-black text-primary">
+                <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-black text-white">
                   <PlusIcon className="size-3.5 group-aria-expanded/accordion-trigger:hidden" />
                   <MinusIcon className="hidden size-3.5 group-aria-expanded/accordion-trigger:inline" />
                 </span>

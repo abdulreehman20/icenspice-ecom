@@ -12,7 +12,7 @@ export const auth = betterAuth({
   database: prismaAdapter(db, {
     provider: "postgresql",
   }),
-  appName: "ThinkFood",
+  appName: "IceNSpice",
   baseURL: process.env.BETTER_AUTH_URL ?? process.env.NEXT_PUBLIC_APP_URL,
   trustedOrigins: [
     "http://localhost:3000",

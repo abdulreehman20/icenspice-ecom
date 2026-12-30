@@ -46,6 +46,7 @@ export function MenuBrowse({
   const [dialogOpen, setDialogOpen] = React.useState(false);
   const [chrome, setChrome] = React.useState(false);
   const scrollingToRef = React.useRef<string | null>(null);
+  const didScrollHashRef = React.useRef(false);
   const sectionRef = React.useRef<HTMLElement>(null);
   const { itemCount, totals, hydrated, setOpen: setCartOpen } = useCart();
 
@@ -73,6 +74,7 @@ export function MenuBrowse({
     const el = document.getElementById(id);
     if (!el) return;
     scrollingToRef.current = id;
+    didScrollHashRef.current = true;
     setActiveTab(id);
     el.scrollIntoView({ behavior: "smooth", block: "start" });
     window.history.replaceState(null, "", `#${id}`);
@@ -99,10 +101,16 @@ export function MenuBrowse({
   }, []);
 
   React.useEffect(() => {
+    if (didScrollHashRef.current) return;
     const hash = window.location.hash.replace("#", "");
-    if (!hash || !navTabs.some((tab) => tab.id === hash)) return;
+    if (!hash) {
+      if (navTabs.length > 0) didScrollHashRef.current = true;
+      return;
+    }
+    if (!navTabs.some((tab) => tab.id === hash)) return;
     const el = document.getElementById(hash);
     if (!el) return;
+    didScrollHashRef.current = true;
     scrollingToRef.current = hash;
     setActiveTab(hash);
     window.requestAnimationFrame(() => {

@@ -11,19 +11,59 @@ import { PrismaClient } from "@prisma/client";
  */
 
 export const DEFAULT_CATEGORIES = [
-  { name: "Starter", slug: "starter", sortOrder: 1 },
-  { name: "Burgers", slug: "burgers", sortOrder: 2 },
-  { name: "Pizza", slug: "pizza", sortOrder: 3 },
-  { name: "Sandwiches", slug: "sandwiches", sortOrder: 4 },
-  { name: "Roll", slug: "roll", sortOrder: 5 },
-  { name: "Pasta", slug: "pasta", sortOrder: 6 },
-  { name: "Fries", slug: "fries", sortOrder: 7 },
-  { name: "Rice", slug: "rice", sortOrder: 8 },
-  { name: "Noodles", slug: "noodles", sortOrder: 9 },
-  { name: "Steaks", slug: "steaks", sortOrder: 10 },
-  { name: "Sauces", slug: "sauces", sortOrder: 11 },
-  { name: "Drinks", slug: "drinks", sortOrder: 12 },
+  { name: "Combos", slug: "combos", sortOrder: 1 },
+  { name: "Platters", slug: "platters", sortOrder: 2 },
+  { name: "Starters", slug: "starters", sortOrder: 3 },
+  { name: "Arabic Wraps", slug: "arabic-wraps", sortOrder: 4 },
+  { name: "Burgers & Broast", slug: "burgers-and-broast", sortOrder: 5 },
+  { name: "Zinger & Gourmet", slug: "zinger-and-gourmet", sortOrder: 6 },
+  { name: "Hot N Roll", slug: "hot-n-roll", sortOrder: 7 },
+  { name: "BBQ", slug: "bbq", sortOrder: 8 },
+  { name: "Sandwiches", slug: "sandwiches", sortOrder: 9 },
+  { name: "Chinese", slug: "chinese", sortOrder: 10 },
+  { name: "Sidelines", slug: "sidelines", sortOrder: 11 },
 ] as const;
+
+const NORTH_NAZIMABAD_BLOCKS = [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K",
+  "L",
+  "M",
+  "N",
+  "O",
+  "P",
+  "Q",
+  "R",
+  "S",
+  "T",
+  "U",
+] as const;
+
+export const DEFAULT_DELIVERY_AREAS = [
+  ...NORTH_NAZIMABAD_BLOCKS.map((block) => ({
+    name: `North Nazimabad Block ${block}`,
+    slug: `north-nazimabad-block-${block.toLowerCase()}`,
+    fee: 250,
+  })),
+  { name: "Nazimabad No. 1", slug: "nazimabad-no-1", fee: 250 },
+  { name: "Nazimabad No. 2", slug: "nazimabad-no-2", fee: 250 },
+  { name: "Nazimabad No. 3", slug: "nazimabad-no-3", fee: 250 },
+  { name: "Nazimabad No. 4", slug: "nazimabad-no-4", fee: 250 },
+  { name: "Nazimabad No. 5", slug: "nazimabad-no-5", fee: 250 },
+  { name: "Nazimabad No. 6", slug: "nazimabad-no-6", fee: 250 },
+  { name: "Nazimabad No. 7", slug: "nazimabad-no-7", fee: 250 },
+  { name: "Paposh Nagar", slug: "paposh-nagar", fee: 250 },
+] as const;
+
 
 async function main() {
   const databaseUrl = process.env.DATABASE_URL;
@@ -59,19 +99,21 @@ async function main() {
       update: {},
     });
 
-    const areaCount = await db.deliveryArea.count();
-    if (areaCount === 0) {
-      const areas = [
-        { name: "Nazimabad", slug: "nazimabad", fee: 150 },
-        { name: "North Nazimabad", slug: "north-nazimabad", fee: 180 },
-        { name: "Gulshan-e-Iqbal", slug: "gulshan-e-iqbal", fee: 200 },
-        { name: "PECHS", slug: "pechs", fee: 180 },
-        { name: "Clifton", slug: "clifton", fee: 250 },
-        { name: "DHA", slug: "dha", fee: 280 },
-      ];
-      await db.deliveryArea.createMany({ data: areas });
-      console.log(`Seeded ${areas.length} delivery areas.`);
+    for (const area of DEFAULT_DELIVERY_AREAS) {
+      await db.deliveryArea.upsert({
+        where: { slug: area.slug },
+        create: {
+          name: area.name,
+          slug: area.slug,
+          fee: area.fee,
+        },
+        update: {
+          name: area.name,
+          fee: area.fee,
+        },
+      });
     }
+    console.log(`Seeded ${DEFAULT_DELIVERY_AREAS.length} delivery areas.`);
   } finally {
     await db.$disconnect();
   }

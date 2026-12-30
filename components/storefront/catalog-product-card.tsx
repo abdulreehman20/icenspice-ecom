@@ -24,7 +24,7 @@ export function CatalogProductCard({
   return (
     <article
       className={cn(
-        "flex min-h-[8.5rem] overflow-hidden rounded-2xl border border-border bg-white shadow-sm",
+        "flex min-h-[8.5rem] overflow-hidden rounded-2xl border border-border bg-card shadow-sm",
         className,
       )}
     >
@@ -57,7 +57,7 @@ export function CatalogProductCard({
       >
         <ProductImage src={product.image} alt={product.name} sizes="128px" />
         {product.discountLabel ? (
-          <span className="absolute top-1.5 right-1.5 rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-brand-black">
+          <span className="absolute top-1.5 right-1.5 rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-primary-foreground">
             {product.discountLabel}
           </span>
         ) : null}

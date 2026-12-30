@@ -308,7 +308,7 @@ export default function AdminContactPage() {
                   </Button>
                 )}
                 <a
-                  href={`mailto:${view.email}?subject=${encodeURIComponent("Re: your message to ThinkFood")}`}
+                  href={`mailto:${view.email}?subject=${encodeURIComponent("Re: your message to IceNSpice")}`}
                   className={buttonVariants()}
                 >
                   <MailIcon data-icon="inline-start" />

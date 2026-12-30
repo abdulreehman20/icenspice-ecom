@@ -37,11 +37,14 @@ export function CategoryTabs({
     const selected = root.querySelector<HTMLElement>(
       `[data-tab-id="${value}"]`,
     );
-    selected?.scrollIntoView({
-      behavior: "smooth",
-      inline: "center",
-      block: "nearest",
-    });
+    if (!selected) return;
+    const rootRect = root.getBoundingClientRect();
+    const selectedRect = selected.getBoundingClientRect();
+    const left =
+      root.scrollLeft +
+      (selectedRect.left - rootRect.left) -
+      (root.clientWidth - selectedRect.width) / 2;
+    root.scrollTo({ left, behavior: "smooth" });
   }, [value]);
 
   return (

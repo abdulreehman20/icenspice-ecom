@@ -210,7 +210,7 @@ export function OrderDetail({ order }: OrderDetailProps) {
                 <span
                   className={cn(
                     "flex size-10 items-center justify-center rounded-full",
-                    done ? "bg-primary text-primary-foreground" : "bg-white/10",
+                    done ? "bg-brand-lime text-foreground" : "bg-white/10",
                   )}
                 >
                   <Icon className="size-4" />
@@ -222,7 +222,7 @@ export function OrderDetail({ order }: OrderDetailProps) {
         </ol>
         <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/10">
           <div
-            className="h-full rounded-full bg-primary"
+            className="h-full rounded-full bg-brand-lime"
             style={{
               width: `${((currentIndex + 1) / steps.length) * 100}%`,
             }}

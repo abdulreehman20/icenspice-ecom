@@ -23,5 +23,5 @@ export const adminNav: AdminNavItem[] = [
 
 export const adminUser = {
   name: "Demo Admin",
-  email: "admin@thinkfood.pk",
+  email: "admin@icenspice.com",
 } as const;

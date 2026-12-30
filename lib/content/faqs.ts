@@ -1,44 +1,47 @@
+import { siteConfig } from "@/config/site";
+
 export type FaqItem = {
   id: string;
   question: string;
   answer: string;
 };
 
+const hours = siteConfig.hours
+  .map((row) => `${row.label} ${row.value}`)
+  .join(", ");
+
 export const contactFaqs: FaqItem[] = [
   {
     id: "hours",
-    question: "What are ThinkFood’s opening hours?",
-    answer:
-      "We’re open Monday–Thursday from 12:00 PM to 12:00 AM, and Friday–Sunday from 12:00 PM to 2:00 AM. Holiday hours may vary — call or WhatsApp us to confirm.",
+    question: `What are ${siteConfig.name}’s opening hours?`,
+    answer: `We are open ${hours}. Holiday hours may vary — call ${siteConfig.phone} or WhatsApp us to confirm.`,
   },
   {
     id: "payment",
     question: "Do you accept cards and online payments?",
     answer:
-      "Yes. We accept major debit/credit cards and popular online payment methods at checkout. Cash on delivery may also be available depending on your area.",
+      "Yes. We accept the payment methods shown at checkout. Cash on delivery may also be available depending on your area.",
   },
   {
     id: "discounts",
     question: "How do deals and discounts work?",
     answer:
-      "Featured deals appear under Popular Items and category banners. Discounted prices show the sale amount next to the original strikethrough price. Promo codes (when offered) can be applied at checkout.",
+      "Featured deals appear under Popular Items and category listings. Discounted prices show the sale amount next to the original strikethrough price. Promo codes, when offered, can be applied at checkout.",
   },
   {
     id: "events",
-    question: "Can ThinkFood host private events or large groups?",
-    answer:
-      "Absolutely. For birthdays, office dinners, or late-night gatherings, WhatsApp or email us with your date, guest count, and menu preferences. We’ll help plan portions and timing.",
+    question: `Can ${siteConfig.name} handle large orders or group meals?`,
+    answer: `Yes. For office orders, family gatherings, or larger group meals, WhatsApp ${siteConfig.phone} or email ${siteConfig.email} with your date, guest count, and menu preferences.`,
   },
   {
     id: "menu-style",
-    question: "Is ThinkFood à la carte only, or do you offer buffet?",
+    question: `Is ${siteConfig.name} à la carte only, or do you offer a buffet?`,
     answer:
-      "Our everyday menu is à la carte — order exactly what you crave. Seasonal or festival buffets may run on select dates; follow our social channels for announcements.",
+      "Our everyday menu is à la carte — order exactly what you want. If a seasonal buffet or special menu runs, we will announce it on Facebook and Instagram.",
   },
   {
     id: "reservations",
-    question: "Do I need a reservation for dine-in?",
-    answer:
-      "Walk-ins are welcome. For peak evenings or larger parties, we recommend reserving ahead via phone or WhatsApp so we can hold a table for you.",
+    question: "Do I need to call ahead for dine-in or pickup?",
+    answer: `Walk-in and pickup orders are welcome during opening hours. For peak evenings or larger parties, call or WhatsApp ${siteConfig.phone} so we can prepare the order on time.`,
   },
 ];

@@ -1,27 +1,26 @@
 export const siteConfig = {
-  name: "ThinkFood",
-  tagline: "Bold late-night Chinese street food",
+  name: "IceNSpice",
+  tagline: "Bold flavors from North Nazimabad",
   description:
-    "ThinkFood serves fire-kissed noodles, crispy bites, and chef specials made for late nights and loud tables.",
-  phone: "03111111111",
-  phoneHref: "tel:03111111111",
-  whatsappHref: "https://wa.me/923111111111",
-  email: "hello@thinkfood.pk",
-  emailHref: "mailto:hello@thinkfood.pk",
-  address:
-    "5-A 12/14, Nazimabad No. 5, Paposh Nagar (near Sarafa Bazar), Karachi",
+    "IceNSpice serves burgers, pizza, rolls, Chinese, and late-night favorites from Block A, North Nazimabad, Karachi.",
+  phone: "03216638470",
+  phoneHref: "tel:03216638470",
+  whatsappHref: "https://wa.me/923216638470",
+  email: "hello@iceNspice.com",
+  emailHref: "mailto:hello@iceNspice.com",
+  address: "Block A North Nazimabad Town, Karachi, 74600, Pakistan",
   city: "",
-  website: "https://thinkfood.pk",
-  hours: [{ label: "Daily", value: "6PM - 3AM" }],
+  website: "https://icenspice.com",
+  hours: [{ label: "Daily", value: "11:30 AM - 1:30 AM" }],
   social: {
-    instagram: "https://instagram.com",
-    facebook: "https://facebook.com",
+    instagram: "https://www.instagram.com/icenspicekarachi/",
+    facebook: "https://www.facebook.com/iceNspicekarachi/",
   },
   maps: {
     openUrl:
-      "https://www.google.com/maps/place/Think+Foods+for/@24.9220009,67.0198145,17z/data=!3m1!4b1!4m14!1m7!3m6!1s0x3eb33f93f39564c7:0x8e0b673bb483c53e!2sThink+Foods+for!8m2!3d24.9219961!4d67.0223894!16s%2Fg%2F11mg4bfmtm!3m5!1s0x3eb33f93f39564c7:0x8e0b673bb483c53e!8m2!3d24.9219961!4d67.0223894!16s%2Fg%2F11mg4bfmtm?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "https://www.google.com/maps/place/Ice+n+Spice/@24.9266423,67.030652,16.75z/data=!4m15!1m8!3m7!1s0x3eb33f91b95d92b5:0x6d12ccd2e8b5e83b!2sIce+n+Spice!8m2!3d24.9265199!4d67.0304389!10e9!16s%2Fg%2F1tgcksbd!3m5!1s0x3eb33f91b95d92b5:0x6d12ccd2e8b5e83b!8m2!3d24.9265199!4d67.0304389!16s%2Fg%2F1tgcksbd?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
     embedUrl:
-      "https://maps.google.com/maps?q=Think+Foods+for/@24.9219961,67.0223894&z=17&output=embed",
+      "https://maps.google.com/maps?q=Ice+n+Spice@24.9265199,67.0304389&z=17&output=embed",
   },
   menuPdf: "/my-menu.pdf",
   pageBackground: "/page_background.jpg",

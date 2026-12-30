@@ -68,15 +68,15 @@ export function CartSheet() {
     <Sheet open={isOpen} onOpenChange={setOpen}>
       <SheetContent
         side="right"
-        className="flex w-full max-w-none flex-col gap-0 p-0 data-[side=right]:w-full data-[side=right]:max-w-none sm:max-w-md data-[side=right]:sm:max-w-md"
+        className="flex w-full max-w-none flex-col gap-0 p-0 data-[side=right]:w-full data-[side=right]:max-w-none sm:max-w-md data-[side=right]:sm:max-w-md [&_[data-slot=sheet-close]]:text-white [&_[data-slot=sheet-close]]:hover:bg-white/10 [&_[data-slot=sheet-close]]:hover:text-white"
         showCloseButton
       >
-        <SheetHeader className="border-b border-border">
-          <SheetTitle className="inline-flex items-center gap-2 font-heading text-lg font-extrabold">
+        <SheetHeader className="border-b border-white/10 bg-brand-maroon">
+          <SheetTitle className="inline-flex items-center gap-2 font-heading text-lg font-extrabold text-white">
             <ShoppingBagIcon className="size-5" />
             Your Cart
           </SheetTitle>
-          <SheetDescription>
+          <SheetDescription className="text-white/80">
             {itemCount === 0
               ? "Your cart is empty. Add something delicious."
               : `${itemCount} item${itemCount === 1 ? "" : "s"} ready to checkout.`}

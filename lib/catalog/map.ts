@@ -4,25 +4,17 @@ import { formatDisplayName } from "@/lib/format-display-name";
 const FALLBACK_BANNER = "/demo/foodsinn.webp";
 
 const CATEGORY_BANNER_FILES: Record<string, string> = {
-  burgers: "burger",
-  burger: "burger",
-  appetizers: "starter",
-  starter: "starter",
-  starters: "starter",
-  noodles: "noodles",
-  rice: "rice",
-  pizza: "pizza",
+  combos: "combo_and_deals",
+  platters: "platters",
+  starters: "starters",
+  "arabic-wraps": "arabic_wraps",
+  "burgers-and-broast": "burgert_and_brost",
+  "zinger-and-gourmet": "zinger_and_gourmet",
+  "hot-n-roll": "hotNroll",
+  bbq: "bbq",
   sandwiches: "sandwiches",
-  steaks: "steaks",
-  pasta: "pasta",
-  fries: "fries",
-  roll: "roll",
-  rolls: "roll",
-  sauces: "sauces",
-  topping: "topping",
-  toppings: "topping",
-  drink: "drinks",
-  drinks: "drinks",
+  chinese: "chinese",
+  sidelines: "sidelines",
 };
 
 export function categoryBannerImage(slug: string, name?: string) {
@@ -33,19 +25,17 @@ export function categoryBannerImage(slug: string, name?: string) {
     const file = CATEGORY_BANNER_FILES[key] ?? key;
     if (
       [
-        "burger",
-        "starter",
-        "pizza",
+        "combo_and_deals",
+        "platters",
+        "starters",
+        "arabic_wraps",
+        "burgert_and_brost",
+        "zinger_and_gourmet",
+        "hotNroll",
+        "bbq",
         "sandwiches",
-        "steaks",
-        "pasta",
-        "noodles",
-        "rice",
-        "fries",
-        "roll",
-        "sauces",
-        "topping",
-        "drinks",
+        "chinese",
+        "sidelines",
       ].includes(file)
     ) {
       return `/categories/${file}.jpeg`;

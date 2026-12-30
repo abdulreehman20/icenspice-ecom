@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 const inter = Inter({
@@ -15,8 +16,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ThinkFood",
-  description: "ThinkFood Chinese — bold late-night street food",
+  title: siteConfig.name,
+  description: siteConfig.description,
+};
+
+export const viewport: Viewport = {
+  themeColor: "#541B24",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

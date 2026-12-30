@@ -5,7 +5,7 @@ export function GoogleMark({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full bg-white px-1.5 py-0.5 text-[10px] font-semibold text-[#4285F4] shadow-sm ring-1 ring-border",
+        "inline-flex items-center gap-1 rounded-full bg-card px-1.5 py-0.5 text-[10px] font-semibold text-[#4285F4] shadow-sm ring-1 ring-border",
         className,
       )}
       title="Google review"

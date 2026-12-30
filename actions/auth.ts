@@ -70,7 +70,7 @@ export async function bootstrapAdminAction(input?: {
     const name =
       input?.name?.trim() ||
       process.env.ADMIN_BOOTSTRAP_NAME ||
-      "ThinkFood Admin";
+      "IceNSpice Admin";
 
     const parsed = bootstrapAdminSchema.safeParse({ email, password, name });
     if (!parsed.success) {

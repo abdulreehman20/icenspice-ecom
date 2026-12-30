@@ -25,7 +25,7 @@ export function MenuPdfViewer({
             View our menu
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Browse the full ThinkFood menu PDF, or download a copy for later.
+            Browse the full {siteConfig.name} menu PDF, or download a copy for later.
           </p>
         </div>
         <a
@@ -43,7 +43,7 @@ export function MenuPdfViewer({
 
       <div className="overflow-hidden rounded-3xl border border-border bg-muted shadow-sm">
         <iframe
-          title="ThinkFood menu PDF"
+          title={`${siteConfig.name} menu PDF`}
           src={`${pdfSrc}#view=FitH`}
           className="h-[75vh] w-full border-0 bg-background"
         />

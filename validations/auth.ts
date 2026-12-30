@@ -41,7 +41,7 @@ export const signUpSchema = z.object({
 export const bootstrapAdminSchema = z.object({
   email,
   password,
-  name: name.default("ThinkFood Admin"),
+  name: name.default("IceNSpice Admin"),
 });
 
 export const changePasswordSchema = z.object({

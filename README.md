@@ -1,6 +1,6 @@
-# ThinkFood
+# IceNSpice
 
-Next.js 16 storefront + admin portal for ThinkFood (Pakistan).
+Next.js 16 storefront + admin portal for IceNSpice (Pakistan).
 
 ## Getting Started
 

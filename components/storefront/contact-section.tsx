@@ -147,8 +147,8 @@ export function ContactSection({ className }: ContactSectionProps) {
           Contact details
         </h2>
         <p className="mt-3 max-w-md text-sm text-muted-foreground">
-          Visit us, call us, or drop a message — ThinkFood is ready when the
-          craving hits.
+          Visit us, call us, or drop a message — {siteConfig.name} is ready when
+          the craving hits.
         </p>
 
         <div className="mt-8 divide-y divide-border">

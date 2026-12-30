@@ -58,14 +58,14 @@ export function AdminSidebar() {
       <SidebarHeader className="gap-3 p-3">
         <Link
           href="/admin/dashboard"
-          className="flex items-center gap-2 overflow-hidden rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          aria-label="ThinkFood admin home"
+          className="flex items-center gap-2 overflow-hidden rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-brand-lime"
+          aria-label="IceNSpice admin home"
         >
           <span className="truncate font-heading text-xl font-extrabold tracking-tight text-white group-data-[collapsible=icon]:hidden">
-            Think<span className="text-primary">Food</span>
+            IceN<span className="text-white">Spice</span>
           </span>
-          <span className="hidden font-heading text-lg font-extrabold text-primary group-data-[collapsible=icon]:inline">
-            TF
+          <span className="hidden font-heading text-lg font-extrabold text-white group-data-[collapsible=icon]:inline">
+            IS
           </span>
         </Link>
       </SidebarHeader>
@@ -85,7 +85,7 @@ export function AdminSidebar() {
                       render={<Link href={item.href} />}
                       isActive={active}
                       tooltip={item.label}
-                      className="text-white hover:bg-white/10 hover:text-white data-active:bg-primary data-active:font-bold data-active:text-primary-foreground max-md:data-active:bg-transparent max-md:data-active:text-primary"
+                      className="text-white hover:bg-white/10 hover:text-white data-active:bg-brand-lime data-active:font-bold data-active:text-foreground max-md:data-active:bg-transparent max-md:data-active:text-white"
                     >
                       <Icon />
                       <span>{item.label}</span>
@@ -104,7 +104,7 @@ export function AdminSidebar() {
             <SidebarMenuButton
               render={<Link href="/" />}
               tooltip="Back to Storefront"
-              className="text-white hover:bg-white/10 hover:text-primary"
+              className="text-white hover:bg-white/10 hover:text-white"
             >
               <ArrowLeftIcon />
               <span>Back to Storefront</span>

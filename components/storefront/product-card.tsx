@@ -38,11 +38,11 @@ export function ProductCard({ product, onAdd, className }: ProductCardProps) {
             {product.name}
           </h3>
           {product.discountLabel ? (
-            <span className="shrink-0 whitespace-nowrap rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-brand-black">
+            <span className="shrink-0 whitespace-nowrap rounded-full bg-primary px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-primary-foreground">
               {product.discountLabel}
             </span>
           ) : product.spicy ? (
-            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-white/90 text-destructive">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-card/90 text-destructive">
               <FlameIcon className="size-3" aria-hidden />
               <span className="sr-only">Spicy</span>
             </span>
@@ -50,7 +50,7 @@ export function ProductCard({ product, onAdd, className }: ProductCardProps) {
         </div>
 
         <div className="absolute inset-x-0 bottom-0 flex justify-end p-2.5">
-          <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-1 text-[11px] shadow-sm">
+          <span className="inline-flex items-center gap-1 rounded-full bg-card px-2 py-1 text-[11px] shadow-sm">
             {hasDiscount ? (
               <>
                 <span className="text-muted-foreground line-through">

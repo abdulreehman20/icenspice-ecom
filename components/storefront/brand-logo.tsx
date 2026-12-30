@@ -34,10 +34,10 @@ export function BrandLogo({
         "inline-flex shrink-0 items-center gap-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/40",
         className,
       )}
-      aria-label="ThinkFood home"
+      aria-label="IceNSpice home"
     >
       <Image
-        src="/think.png"
+        src="/logo.png"
         alt=""
         width={64}
         height={64}
@@ -52,7 +52,7 @@ export function BrandLogo({
           inverted ? "text-white" : "text-foreground",
         )}
       >
-        Think<span className="text-primary">Food</span>
+        IceN<span className={inverted ? undefined : "text-primary"}>Spice</span>
       </span>
     </Link>
   );

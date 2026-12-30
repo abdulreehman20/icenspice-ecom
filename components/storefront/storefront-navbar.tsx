@@ -43,7 +43,7 @@ function CartIconButton({
       variant="secondary"
       size="icon-lg"
       className={cn(
-        "relative rounded-full bg-brand-black text-white hover:bg-brand-black/90 hover:text-primary",
+        "relative rounded-full bg-brand-black text-white hover:bg-brand-black/90 hover:text-white",
         className,
       )}
       aria-label={count > 0 ? `Open cart, ${count} items` : "Open cart"}
@@ -51,7 +51,7 @@ function CartIconButton({
     >
       <ShoppingBagIcon className="size-4" />
       {count > 0 ? (
-        <span className="absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full bg-primary font-heading text-[10px] font-extrabold text-primary-foreground">
+        <span className="absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full bg-brand-lime font-heading text-[10px] font-extrabold text-foreground">
           {count > 99 ? "99+" : count}
         </span>
       ) : null}
@@ -79,7 +79,7 @@ function UserAccountMenu({
             variant: "secondary",
             size: iconOnly ? "icon-lg" : "lg",
           }),
-          "rounded-full bg-brand-black font-heading text-xs font-bold text-white hover:bg-brand-black/90 hover:text-primary",
+          "rounded-full bg-brand-black font-heading text-xs font-bold text-white hover:bg-brand-black/90 hover:text-white",
           !iconOnly && "px-4",
           triggerClassName,
         )}
@@ -138,14 +138,21 @@ export function StorefrontNavbar() {
   return (
     <header
       data-storefront-navbar
-      className="sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/80"
+      className="sticky top-0 z-40 border-b border-white/10 bg-brand-maroon"
     >
-      <div className="mx-auto flex h-[10vh] min-h-14 max-h-20 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[10vh] min-h-16 max-h-24 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 md:min-h-14 md:max-h-20 lg:px-8">
         <span className="md:hidden">
-          <BrandLogo size="sm" />
+          <BrandLogo
+            size="sm"
+            inverted
+            className="[&_img]:size-12 [&_span]:text-2xl"
+          />
         </span>
         <span className="hidden md:inline-flex">
-          <BrandLogo />
+          <BrandLogo
+            inverted
+            className="[&_img]:size-9 [&_span]:text-xl"
+          />
         </span>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
@@ -153,7 +160,7 @@ export function StorefrontNavbar() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-full px-3 py-2 font-heading text-sm font-bold tracking-wide text-foreground/70 transition-colors hover:bg-muted hover:text-foreground"
+              className="rounded-full px-3 py-2 font-heading text-xs font-bold tracking-wide text-white transition-colors hover:bg-white/10 hover:text-white"
             >
               {item.label}
             </Link>
@@ -171,7 +178,7 @@ export function StorefrontNavbar() {
             aria-label={`Call ${siteConfig.phone}`}
             className={cn(
               buttonVariants({ variant: "secondary", size: "icon-lg" }),
-              "rounded-full bg-brand-black text-white hover:bg-brand-black/90 hover:text-primary",
+              "rounded-full bg-brand-black text-white hover:bg-brand-black/90 hover:text-white",
             )}
           >
             <PhoneIcon className="size-4" />
@@ -187,7 +194,7 @@ export function StorefrontNavbar() {
               <Button
                 variant="secondary"
                 size="lg"
-                className="hidden rounded-full bg-brand-black px-4 font-heading text-xs font-bold text-white hover:bg-brand-black/90 hover:text-primary sm:inline-flex"
+                className="hidden rounded-full bg-brand-black px-4 font-heading text-xs font-bold text-white hover:bg-brand-black/90 hover:text-white sm:inline-flex"
                 onClick={() => setAuthOpen(true)}
               >
                 <LogInIcon data-icon="inline-start" className="size-4" />
@@ -196,7 +203,7 @@ export function StorefrontNavbar() {
               <Button
                 variant="secondary"
                 size="icon-lg"
-                className="rounded-full bg-brand-black text-white hover:bg-brand-black/90 hover:text-primary sm:hidden"
+                className="rounded-full bg-brand-black text-white hover:bg-brand-black/90 hover:text-white sm:hidden"
                 aria-label="Login or register"
                 onClick={() => setAuthOpen(true)}
               >
@@ -209,7 +216,7 @@ export function StorefrontNavbar() {
             <DropdownMenuTrigger
               className={cn(
                 buttonVariants({ variant: "secondary", size: "icon-lg" }),
-                "rounded-full bg-brand-black text-white hover:bg-brand-black/90 hover:text-primary lg:hidden",
+                "rounded-full bg-brand-black text-white hover:bg-brand-black/90 hover:text-white lg:hidden",
               )}
               aria-label="Open navigation"
             >
@@ -221,7 +228,7 @@ export function StorefrontNavbar() {
                   Navigation
                 </DropdownMenuLabel>
                 <p className="px-3 pb-2 text-xs text-muted-foreground">
-                  Jump to a ThinkFood page.
+                  Jump to an IceNSpice page.
                 </p>
                 {mainNav.map((item) => {
                   const active = isNavActive(pathname, item.href);
@@ -230,7 +237,7 @@ export function StorefrontNavbar() {
                       key={item.href}
                       render={<Link href={item.href} />}
                       className={cn(
-                        "font-heading text-sm font-bold",
+                        "font-heading text-base font-bold",
                         active &&
                           "bg-brand-black text-white focus:bg-brand-black focus:text-white focus:**:text-white",
                       )}

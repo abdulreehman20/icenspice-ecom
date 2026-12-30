@@ -77,11 +77,11 @@ export function HeroSlider({ className }: HeroSliderProps) {
         </CarouselContent>
 
         <CarouselPrevious
-          className="left-2 size-9 border-0 bg-black/45 text-white hover:bg-black/60 hover:text-primary disabled:opacity-40 md:left-4 md:size-10"
+          className="left-2 size-9 border-0 bg-brand-black/45 text-white hover:bg-brand-black/60 hover:text-white disabled:opacity-40 md:left-4 md:size-10"
           variant="secondary"
         />
         <CarouselNext
-          className="right-2 size-9 border-0 bg-black/45 text-white hover:bg-black/60 hover:text-primary disabled:opacity-40 md:right-4 md:size-10"
+          className="right-2 size-9 border-0 bg-brand-black/45 text-white hover:bg-brand-black/60 hover:text-white disabled:opacity-40 md:right-4 md:size-10"
           variant="secondary"
         />
       </Carousel>

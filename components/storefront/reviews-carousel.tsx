@@ -30,7 +30,7 @@ function StarRating({ rating }: { rating: number }) {
           className={cn(
             "size-3.5",
             star <= rating
-              ? "fill-primary text-primary"
+              ? "fill-brand-gold text-brand-gold"
               : "fill-transparent text-muted-foreground/40",
           )}
           aria-hidden
@@ -90,7 +90,7 @@ export function ReviewsCarousel({ reviews, className }: ReviewsCarouselProps) {
                 <GoogleMark className="absolute top-4 right-4" />
                 <div className="flex items-center gap-3 pr-16">
                   <Avatar size="lg">
-                    <AvatarFallback className="bg-brand-black font-heading text-sm font-bold text-primary">
+                    <AvatarFallback className="bg-brand-black font-heading text-sm font-bold text-white">
                       {review.authorInitials}
                     </AvatarFallback>
                   </Avatar>

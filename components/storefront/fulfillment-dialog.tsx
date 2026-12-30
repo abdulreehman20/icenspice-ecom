@@ -22,7 +22,7 @@ import {
 import { siteAddress, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 
-const BRANCH = "ThinkFood";
+const BRANCH = siteConfig.name;
 const selectItemClass =
   "data-highlighted:bg-brand-black data-highlighted:text-white data-[selected]:bg-brand-black data-[selected]:text-white data-highlighted:**:text-white data-[selected]:**:text-white focus:bg-brand-black focus:text-white not-data-[variant=destructive]:focus:**:text-white";
 
@@ -73,7 +73,7 @@ export function FulfillmentDialog() {
       >
         <div className="flex items-center justify-center bg-brand-black px-6 py-5">
           <Image
-            src="/think.png"
+            src="/logo.png"
             alt=""
             width={56}
             height={56}
@@ -82,7 +82,7 @@ export function FulfillmentDialog() {
             fetchPriority="high"
           />
           <span className="ml-2 font-heading text-2xl font-extrabold tracking-tight text-white">
-            Think<span className="text-primary">Food</span>
+            IceN<span className="text-white">Spice</span>
           </span>
         </div>
 
@@ -92,7 +92,7 @@ export function FulfillmentDialog() {
               How do you want your order?
             </DialogTitle>
             <DialogDescription>
-              Choose delivery to your area or pick up from ThinkFood.
+              Choose delivery to your area or pick up from {siteConfig.name}.
             </DialogDescription>
           </DialogHeader>
 
@@ -173,7 +173,7 @@ export function FulfillmentDialog() {
           ) : (
             <div className="flex flex-col gap-3">
               <p className="text-sm font-semibold">Select Branch</p>
-              <Select items={{ ThinkFood: BRANCH }} value={BRANCH}>
+              <Select items={{ IceNSpice: BRANCH }} value={BRANCH}>
                 <SelectTrigger className="h-12 w-full rounded-2xl border-border bg-background px-4">
                   <SelectValue />
                 </SelectTrigger>
@@ -191,7 +191,9 @@ export function FulfillmentDialog() {
                   <p className="font-heading text-sm font-extrabold">
                     Branch Location
                   </p>
-                  <p className="mt-1 text-sm font-medium">6PM - 3AM</p>
+                  <p className="mt-1 text-sm font-medium">
+                    {siteConfig.hours.map((row) => row.value).join(", ")}
+                  </p>
                   <p className="mt-1 text-sm text-muted-foreground">
                     {siteAddress()}
                   </p>

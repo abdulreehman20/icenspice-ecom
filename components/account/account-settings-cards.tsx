@@ -671,7 +671,7 @@ export function AccountSettingsCards({
 
       <Card
         title="Delete Account"
-        description="This permanently removes your ThinkFood login."
+        description="This permanently removes your IceNSpice login."
       >
         <Button
           type="button"

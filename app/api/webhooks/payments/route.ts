@@ -3,7 +3,7 @@ import { verifyWebhookSignature } from "@/lib/stripe";
 import { getOrderByNumber, updatePaymentStatus } from "@/repositories/orders";
 
 /**
- * Payment provider → ThinkFood webhook stub.
+ * Payment provider → IceNSpice webhook stub.
  * Keep this endpoint closed until a real provider signature check is wired.
  * verifyWebhookSignature currently always returns false.
  */

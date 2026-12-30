@@ -1,4 +1,4 @@
-// ThinkFood Prisma schema
+// IceNSpice Prisma schema
 // Do NOT run generate/migrate/push in this pass — commit schema only.
 // Money: integer whole PKR (rupees). // ponytail: add tenantId when multi-tenant is needed.
 

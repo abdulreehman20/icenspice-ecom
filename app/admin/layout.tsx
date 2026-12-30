@@ -28,14 +28,14 @@ async function AdminLayoutShell({ children }: { children: React.ReactNode }) {
         className="min-h-svh"
         style={
           {
-            "--sidebar": "oklch(0.15 0 0)",
-            "--sidebar-foreground": "oklch(1 0 0)",
-            "--sidebar-primary": "oklch(0.917 0.192 101.4)",
-            "--sidebar-primary-foreground": "oklch(0.15 0 0)",
-            "--sidebar-accent": "oklch(0.25 0 0)",
-            "--sidebar-accent-foreground": "oklch(1 0 0)",
+            "--sidebar": "var(--brand-deep)",
+            "--sidebar-foreground": "var(--brand-cream)",
+            "--sidebar-primary": "var(--brand-gold)",
+            "--sidebar-primary-foreground": "var(--brand-charcoal)",
+            "--sidebar-accent": "var(--brand-gray)",
+            "--sidebar-accent-foreground": "var(--brand-cream)",
             "--sidebar-border": "oklch(1 0 0 / 12%)",
-            "--sidebar-ring": "oklch(0.917 0.192 101.4)",
+            "--sidebar-ring": "var(--brand-gold)",
           } as React.CSSProperties
         }
       >

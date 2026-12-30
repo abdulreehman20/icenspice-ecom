@@ -15,6 +15,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
+import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useLiveRefresh } from "@/hooks/use-live-refresh";
@@ -141,17 +142,18 @@ export function AdminHeader() {
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent
           side="right"
-          className="flex h-full w-[90%] max-w-none flex-col data-[side=right]:h-full data-[side=right]:w-[90%] data-[side=right]:max-w-none sm:max-w-md data-[side=right]:sm:max-w-md"
+          className="flex h-full w-[90%] max-w-none flex-col gap-0 p-0 data-[side=right]:h-full data-[side=right]:w-[90%] data-[side=right]:max-w-none sm:max-w-md data-[side=right]:sm:max-w-md [&_[data-slot=sheet-close]]:text-white [&_[data-slot=sheet-close]]:hover:bg-white/10 [&_[data-slot=sheet-close]]:hover:text-white"
         >
-          <SheetHeader>
-            <SheetTitle className="font-heading font-extrabold">
+          <SheetHeader className="bg-brand-maroon">
+            <SheetTitle className="font-heading font-extrabold text-white">
               Notifications
             </SheetTitle>
-            <SheetDescription>
+            <SheetDescription className="text-white/80">
               New orders and contact messages.
             </SheetDescription>
           </SheetHeader>
-          <div className="px-4">
+          <Separator />
+          <div className="px-4 pt-4">
             <Tabs
               value={filter}
               onValueChange={(value) => {

@@ -42,6 +42,12 @@
   --color-brand-yellow: var(--brand-yellow);
   --color-brand-black: var(--brand-black);
   --color-brand-lime: var(--brand-lime);
+  --color-brand-maroon: var(--brand-maroon);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-charcoal: var(--brand-charcoal);
+  --color-brand-gray: var(--brand-gray);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -52,81 +58,96 @@
 }
 
 :root {
-  /* ThinkFood brand tokens */
-  --brand-yellow: oklch(0.917 0.192 101.4); /* #FFE600 */
-  --brand-black: oklch(0.15 0 0); /* #0B0B0B */
-  --brand-lime: oklch(0.811 0.2 128.1); /* #9BD82B */
+  /* IceNSpice maroon palette */
+  --brand-maroon: oklch(0.314 0.085 14); /* #541B24 */
+  --brand-deep: oklch(0.249 0.064 12.3); /* #3A1219 */
+  --brand-gold: oklch(0.731 0.101 80.5); /* #C9A15A */
+  --brand-charcoal: oklch(0.252 0 0); /* #222222 */
+  --brand-cream: oklch(0.972 0.01 72.7); /* #FAF5EF */
+  --brand-gray: oklch(0.321 0 0); /* #333333 */
 
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.178 0 0); /* #111111 */
+  /* Role aliases kept so existing brand-* classes keep working */
+  --brand-yellow: var(--brand-maroon);
+  --brand-black: var(--brand-deep);
+  --brand-lime: var(--brand-gold);
+
+  --background: oklch(1 0 0); /* #FFFFFF */
+  --foreground: var(--brand-charcoal);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.178 0 0);
+  --card-foreground: var(--brand-charcoal);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.178 0 0);
-  --primary: oklch(0.917 0.192 101.4); /* brand yellow */
-  --primary-foreground: oklch(0.15 0 0); /* black on yellow */
+  --popover-foreground: var(--brand-charcoal);
+  --primary: var(--brand-maroon);
+  --primary-foreground: var(--brand-cream);
   --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.178 0 0);
+  --secondary-foreground: var(--brand-charcoal);
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.97 0.03 101.4); /* soft yellow wash */
-  --accent-foreground: oklch(0.178 0 0);
+  --accent: oklch(0.94 0.02 14);
+  --accent-foreground: var(--brand-charcoal);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.9 0 0);
   --input: oklch(0.9 0 0);
-  --ring: oklch(0.917 0.192 101.4);
-  --chart-1: oklch(0.917 0.192 101.4); /* yellow */
-  --chart-2: oklch(0.811 0.2 128.1); /* lime */
+  --ring: var(--brand-maroon);
+  --chart-1: var(--brand-maroon);
+  --chart-2: var(--brand-gold);
   --chart-3: oklch(0.45 0 0);
-  --chart-4: oklch(0.321 0 0); /* #333333 */
-  --chart-5: oklch(0.15 0 0);
+  --chart-4: var(--brand-gray);
+  --chart-5: var(--brand-deep);
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.178 0 0);
-  --sidebar-primary: oklch(0.917 0.192 101.4);
-  --sidebar-primary-foreground: oklch(0.15 0 0);
-  --sidebar-accent: oklch(0.97 0.03 101.4);
-  --sidebar-accent-foreground: oklch(0.178 0 0);
+  --sidebar-foreground: var(--brand-charcoal);
+  --sidebar-primary: var(--brand-maroon);
+  --sidebar-primary-foreground: var(--brand-cream);
+  --sidebar-accent: oklch(0.94 0.02 14);
+  --sidebar-accent-foreground: var(--brand-charcoal);
   --sidebar-border: oklch(0.9 0 0);
-  --sidebar-ring: oklch(0.917 0.192 101.4);
+  --sidebar-ring: var(--brand-maroon);
 }
 
 .dark {
-  --brand-yellow: oklch(0.917 0.192 101.4);
-  --brand-black: oklch(0.15 0 0);
-  --brand-lime: oklch(0.811 0.2 128.1);
+  --brand-maroon: oklch(0.314 0.085 14);
+  --brand-deep: oklch(0.249 0.064 12.3);
+  --brand-gold: oklch(0.731 0.101 80.5);
+  --brand-charcoal: oklch(0.252 0 0);
+  --brand-cream: oklch(0.972 0.01 72.7);
+  --brand-gray: oklch(0.321 0 0);
 
-  --background: oklch(0.15 0 0); /* #0B0B0B */
-  --foreground: oklch(1 0 0);
-  --card: oklch(0.2 0 0);
-  --card-foreground: oklch(1 0 0);
-  --popover: oklch(0.2 0 0);
-  --popover-foreground: oklch(1 0 0);
-  --primary: oklch(0.917 0.192 101.4);
-  --primary-foreground: oklch(0.15 0 0);
-  --secondary: oklch(0.321 0 0); /* #333333 */
-  --secondary-foreground: oklch(1 0 0);
-  --muted: oklch(0.25 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.321 0 0);
-  --accent-foreground: oklch(1 0 0);
+  --brand-yellow: var(--brand-maroon);
+  --brand-black: var(--brand-deep);
+  --brand-lime: var(--brand-gold);
+
+  --background: var(--brand-deep);
+  --foreground: var(--brand-cream);
+  --card: oklch(0.28 0.05 12.3);
+  --card-foreground: var(--brand-cream);
+  --popover: oklch(0.28 0.05 12.3);
+  --popover-foreground: var(--brand-cream);
+  --primary: var(--brand-maroon);
+  --primary-foreground: var(--brand-cream);
+  --secondary: var(--brand-gray);
+  --secondary-foreground: var(--brand-cream);
+  --muted: oklch(0.28 0.04 12.3);
+  --muted-foreground: oklch(0.78 0.01 72.7);
+  --accent: var(--brand-gray);
+  --accent-foreground: var(--brand-cream);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.917 0.192 101.4);
-  --chart-1: oklch(0.917 0.192 101.4);
-  --chart-2: oklch(0.811 0.2 128.1);
+  --ring: var(--brand-gold);
+  --chart-1: var(--brand-maroon);
+  --chart-2: var(--brand-gold);
   --chart-3: oklch(0.7 0 0);
   --chart-4: oklch(0.45 0 0);
-  --chart-5: oklch(0.321 0 0);
-  --sidebar: oklch(0.18 0 0);
-  --sidebar-foreground: oklch(1 0 0);
-  --sidebar-primary: oklch(0.917 0.192 101.4);
-  --sidebar-primary-foreground: oklch(0.15 0 0);
-  --sidebar-accent: oklch(0.321 0 0);
-  --sidebar-accent-foreground: oklch(1 0 0);
+  --chart-5: var(--brand-gray);
+  --sidebar: oklch(0.22 0.045 12.3);
+  --sidebar-foreground: var(--brand-cream);
+  --sidebar-primary: var(--brand-maroon);
+  --sidebar-primary-foreground: var(--brand-cream);
+  --sidebar-accent: var(--brand-gray);
+  --sidebar-accent-foreground: var(--brand-cream);
   --sidebar-border: oklch(1 0 0 / 12%);
-  --sidebar-ring: oklch(0.917 0.192 101.4);
+  --sidebar-ring: var(--brand-gold);
 }
 
 @layer base {

@@ -8,7 +8,7 @@ export default function MenuLayout({
   return (
     <MenuPageShell>
       {children}
-      <ScrollToTop className="text-primary" />
+      <ScrollToTop className="text-white" />
     </MenuPageShell>
   );
 }

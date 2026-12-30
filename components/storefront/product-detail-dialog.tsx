@@ -99,7 +99,7 @@ export function ProductDetailDialog({
                     </p>
                   ) : null}
                   {product.discountLabel ? (
-                    <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-brand-black">
+                    <span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-primary-foreground">
                       {product.discountLabel}
                     </span>
                   ) : null}
